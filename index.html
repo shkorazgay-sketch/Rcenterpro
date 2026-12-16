@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="R-CENTER PRO - سیستەمی بەڕێوەبردنی دووکان">
+  <title>R-CENTER PRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div><strong>R-CENTER</strong><small>PRO MANAGEMENT</small></div>
+      </div>
+      <div class="shop-label">بەڕێوەبردنی دووکان</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> داشبۆرد</button>
+        <button class="nav-item" data-view="products"><span>▣</span> کاڵاکان و کۆگا</button>
+        <button class="nav-item" data-view="sales"><span>↗</span> فرۆشتن (POS)</button>
+        <button class="nav-item" data-view="customers"><span>♙</span> کڕیار و قەرز</button>
+        <button class="nav-item" data-view="partners"><span>♧</span> هاوبەشەکان</button>
+        <button class="nav-item" data-view="reports"><span>▤</span> ڕاپۆرتەکان</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> ڕێکخستن</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status"><i></i><span>دۆخی دیمۆیی چالاکە</span></div>
+        <small>وەشانی سەرەتایی 1.0</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="کردنەوەی مێنیو">☰</button>
+        <div class="page-heading"><span id="pageEyebrow">R-CENTER PRO</span><h1 id="pageTitle">داشبۆرد</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><div class="avatar">RC</div></div>
+      </header>
+
+      <section class="content">
+        <div class="welcome">
+          <div><p class="eyebrow">بەخێربێیت بۆ سیستەمەکەت</p><h2>هەموو کاروباری دووکانەکەت، لە یەک شوێن</h2><p>کۆگا، فرۆشتن، کڕیار و حسابەکانت بە ئاسانی بەڕێوەببە.</p></div>
+          <div class="welcome-icon">R</div>
+        </div>
+
+        <div id="view-dashboard" class="view active">
+          <div class="section-head"><div><h2>پوختەی کاروبار</h2><p>ئەمە داتای نموونەییە بۆ تاقیکردنەوە.</p></div><span class="demo-pill">دیمۆ</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>کۆی فرۆشتنی ئەمڕۆ</span><b class="stat-icon cyan">↗</b></div><strong id="todaySales">0 د.ع</strong><small class="muted">لە تۆمارەکانی ئەمڕۆ</small></article>
+            <article class="stat-card"><div class="stat-top"><span>ژمارەی کاڵاکان</span><b class="stat-icon purple">▣</b></div><strong id="productCount">0</strong><small class="muted">کاڵای تۆمارکراو</small></article>
+            <article class="stat-card"><div class="stat-top"><span>کۆی قەرز</span><b class="stat-icon orange">◷</b></div><strong id="debtTotal">0 د.ع</strong><small class="muted">قەرزی کڕیارەکان</small></article>
+            <article class="stat-card"><div class="stat-top"><span>فرۆشتنی تۆمارکراو</span><b class="stat-icon green">✓</b></div><strong id="salesCount">0</strong><small class="muted">هەموو مامەڵەکان</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-head"><div><h3>دوایین فرۆشتنەکان</h3><p>کۆتا مامەڵە تۆمارکراوەکان</p></div><button class="text-btn" data-goto="sales">بینینی هەموو</button></div><div id="recentSales" class="empty-state">هێشتا هیچ فرۆشتنێک تۆمار نەکراوە.</div></article>
+            <article class="panel quick-panel"><div class="panel-head"><div><h3>کرداری خێرا</h3><p>بە یەک کرتە دەست پێ بکە</p></div></div><button class="quick-action" data-goto="sales"><span class="qa-icon cyan">＋</span><span><b>فرۆشتنی نوێ</b><small>تۆمارکردنی فرۆشتن</small></span><i>←</i></button><button class="quick-action" data-goto="products"><span class="qa-icon purple">▣</span><span><b>زیادکردنی کاڵا</b><small>کاڵای نوێ بخەرە کۆگا</small></span><i>←</i></button><button class="quick-action" data-goto="customers"><span class="qa-icon orange">♙</span><span><b>کڕیاری نوێ</b><small>تۆمارکردنی کڕیار</small></span><i>←</i></button></article>
+          </div>
+          <div class="notice"><b>هەنگاوی داهاتوو:</b> بۆ پاراستنی داتاکانت لەسەر هەموو ئامێرەکان، پێویستە پڕۆژەکە بە Supabase پەیوەست بکرێت. ئەم وەشانە دیمۆییە و داتا لەسەر هەمان وێبگەڕ دەپارێزێت.</div>
+        </div>
+
+        <div id="view-products" class="view">
+          <div class="section-head"><div><h2>کاڵاکان و کۆگا</h2><p>کاڵاکانت زیاد بکە و بڕی ماوەیان چاودێری بکە.</p></div><button class="primary-btn" id="addProductBtn">＋ زیادکردنی کاڵا</button></div>
+          <div class="toolbar"><input id="productSearch" placeholder="گەڕان بە ناوی کاڵا یان کۆد..." /><span id="productTotal" class="muted"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>ناوی کاڵا</th><th>کۆد</th><th>نرخ</th><th>بڕ</th><th>دۆخ</th><th></th></tr></thead><tbody id="productsBody"></tbody></table></div>
+          <div id="productsEmpty" class="empty-state">هیچ کاڵایەک نییە. یەکەم کاڵاکەت زیاد بکە.</div>
+        </div>
+
+        <div id="view-sales" class="view">
+          <div class="section-head"><div><h2>فرۆشتن (POS)</h2><p>مامەڵەی فرۆشتن بە شێوەیەکی خێرا تۆمار بکە.</p></div></div>
+          <div class="pos-layout"><article class="panel"><h3>وردەکاری فرۆشتن</h3><label>کاڵا<select id="saleProduct"></select></label><label>ژمارە<input type="number" min="1" value="1" id="saleQty"></label><label>ناوی کڕیار (ئارەزوومەندانە)<input id="saleCustomer" placeholder="ناوی کڕیار"></label><label>شێوازی پارەدان<select id="salePayment"><option value="cash">نەقد</option><option value="debt">قەرز</option></select></label><div class="total-line"><span>کۆی گشتی</span><strong id="saleTotal">0 د.ع</strong></div><button class="primary-btn full" id="completeSale">تۆمارکردنی فرۆشتن</button></article><article class="panel"><h3>تێبینی</h3><p class="muted">لە وەشانی دیمۆدا، فرۆشتنەکان لە ناو ئەم وێبگەڕەدا هەڵدەگیرێن. پێش بەکارهێنانی ڕاستەقینە، پەیوەندی داتابەیس چالاک دەکەین.</p><div class="notice compact">ئەگەر کاڵا لە کۆگا نەبێت، سیستەم ڕێگە بە فرۆشتنی نادات.</div></article></div>
+          <div class="panel sales-history"><h3>مێژووی فرۆشتن</h3><div id="salesHistory" class="empty-state">هێشتا هیچ فرۆشتنێک نییە.</div></div>
+        </div>
+
+        <div id="view-customers" class="view">
+          <div class="section-head"><div><h2>کڕیار و قەرز</h2><p>ناوی کڕیار و قەرزی ماوەیان بەڕێوەببە.</p></div><button class="primary-btn" id="addCustomerBtn">＋ کڕیاری نوێ</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ناوی کڕیار</th><th>ژمارەی مۆبایل</th><th>قەرز</th><th>کردار</th></tr></thead><tbody id="customersBody"></tbody></table></div>
+          <div id="customersEmpty" class="empty-state">هێشتا کڕیارێک تۆمار نەکراوە.</div>
+        </div>
+
+        <div id="view-partners" class="view">
+          <div class="section-head"><div><h2>هاوبەشەکان</h2><p>بنەمای دابەشکردنی قازانج و حسابی هاوبەشان.</p></div></div>
+          <div class="notice">ئەم بەشە لە وەشانی سەرەتاییدا تەنیا ڕووکاری ئامادەیە. پێش زیادکردنی حسابی هاوبەش، ڕێژەی بەش و مۆڵەتەکان لە داتابەیس ڕێکدەخەین.</div>
+          <div class="partner-grid"><div class="partner-card"><span class="avatar large">RC</span><b>خاوەندار / بەڕێوەبەر</b><small>دەسەڵاتی تەواو</small></div><div class="partner-card dashed"><span class="add-circle">＋</span><b>زیادکردنی هاوبەش</b><small>لە قۆناغی داهاتوودا</small></div></div>
+        </div>
+
+        <div id="view-reports" class="view">
+          <div class="section-head"><div><h2>ڕاپۆرتەکان</h2><p>پوختەی فرۆشتن و دۆخی کۆگا.</p></div><button class="secondary-btn" id="exportBtn">↓ هەناردەکردنی CSV</button></div>
+          <div class="stats-grid"><article class="stat-card"><span>کۆی فرۆشتن</span><strong id="reportSales">0 د.ع</strong></article><article class="stat-card"><span>کۆی کاڵا</span><strong id="reportProducts">0</strong></article><article class="stat-card"><span>کاڵای کەم</span><strong id="lowStock">0</strong></article></div>
+          <div class="panel"><h3>پوختەی فرۆشتن</h3><div id="reportSummary" class="empty-state">داتا دوای تۆمارکردنی فرۆشتن لێرە دەردەکەوێت.</div></div>
+        </div>
+
+        <div id="view-settings" class="view">
+          <div class="section-head"><div><h2>ڕێکخستن</h2><p>زانیارییە بنەڕەتییەکانی سیستەم.</p></div></div>
+          <div class="settings-grid"><article class="panel"><h3>زانیاری دووکان</h3><label>ناوی دووکان<input id="shopName" value="R-CENTER"></label><label>دراو<select id="currency"><option value="IQD">دیناری عێراقی (د.ع)</option></select></label><button class="primary-btn" id="saveSettings">پاشەکەوتکردن</button></article><article class="panel"><h3>دۆخی سیستەم</h3><p class="muted">وەشانی ئێستا: دیمۆی ناوخۆیی</p><p class="muted">داتاکان لە localStorageی ئەم وێبگەڕەدا دەپارێزرێن.</p><button class="danger-btn" id="resetDemo">سڕینەوەی داتای دیمۆ</button></article></div>
+        </div>
+      </section>
+      <footer>© 2026 R-CENTER PRO <span>دروستکراوە بۆ بەڕێوەبردنی کاروباری دووکان</span></footer>
+    </main>
+  </div>
+
+  <dialog id="productDialog"><form method="dialog" id="productForm"><div class="dialog-head"><h3>زیادکردنی کاڵا</h3><button class="close-btn" value="cancel">×</button></div><label>ناوی کاڵا<input id="pName" required placeholder="بۆ نموونە: چارچێوەی iPhone"></label><label>کۆدی کاڵا / بارکۆد<input id="pCode" placeholder="بەتاڵ بهێڵەوە بۆ کۆدی خۆکار"></label><div class="two-fields"><label>نرخی فرۆشتن (د.ع)<input id="pPrice" type="number" min="0" required></label><label>بڕی کۆگا<input id="pQty" type="number" min="0" required></label></div><div class="dialog-actions"><button class="secondary-btn" value="cancel">پاشگەزبوونەوە</button><button class="primary-btn" id="saveProduct" value="default">پاشەکەوت</button></div></form></dialog>
+  <dialog id="customerDialog"><form method="dialog" id="customerForm"><div class="dialog-head"><h3>زیادکردنی کڕیار</h3><button class="close-btn" value="cancel">×</button></div><label>ناوی کڕیار<input id="cName" required></label><label>ژمارەی مۆبایل<input id="cPhone" inputmode="tel"></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">پاشگەزبوونەوە</button><button class="primary-btn" id="saveCustomer" value="default">پاشەکەوت</button></div></form></dialog>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
