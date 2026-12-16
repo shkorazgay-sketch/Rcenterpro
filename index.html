@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ku" dir="rtl">
 <head>
@@ -105,6 +106,8 @@
   <dialog id="productDialog"><form method="dialog" id="productForm"><div class="dialog-head"><h3>زیادکردنی کاڵا</h3><button class="close-btn" value="cancel">×</button></div><label>ناوی کاڵا<input id="pName" required placeholder="بۆ نموونە: چارچێوەی iPhone"></label><label>کۆدی کاڵا / بارکۆد<input id="pCode" placeholder="بەتاڵ بهێڵەوە بۆ کۆدی خۆکار"></label><div class="two-fields"><label>نرخی فرۆشتن (د.ع)<input id="pPrice" type="number" min="0" required></label><label>بڕی کۆگا<input id="pQty" type="number" min="0" required></label></div><div class="dialog-actions"><button class="secondary-btn" value="cancel">پاشگەزبوونەوە</button><button class="primary-btn" id="saveProduct" value="default">پاشەکەوت</button></div></form></dialog>
   <dialog id="customerDialog"><form method="dialog" id="customerForm"><div class="dialog-head"><h3>زیادکردنی کڕیار</h3><button class="close-btn" value="cancel">×</button></div><label>ناوی کڕیار<input id="cName" required></label><label>ژمارەی مۆبایل<input id="cPhone" inputmode="tel"></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">پاشگەزبوونەوە</button><button class="primary-btn" id="saveCustomer" value="default">پاشەکەوت</button></div></form></dialog>
   <div id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
