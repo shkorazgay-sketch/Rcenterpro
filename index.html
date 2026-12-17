@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
-<body>
+<body class="locked" data-page="shift">
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
@@ -26,12 +26,12 @@
         <button class="nav-item" data-view="products"><span>▣</span> کاڵاکان و کۆگا</button>
         <button class="nav-item" data-view="sales"><span>↗</span> فرۆشتن (POS)</button>
         <button class="nav-item" data-view="customers"><span>♙</span> کڕیار و قەرز</button>
-        <button class="nav-item" data-view="partners"><span>♧</span> هاوبەشەکان</button>
+        <button class="nav-item" data-view="partners" hidden><span>♧</span> هاوبەشەکان</button>
         <button class="nav-item" data-view="reports"><span>▤</span> ڕاپۆرتەکان</button>
         <button class="nav-item" data-view="settings"><span>⚙</span> ڕێکخستن</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="status"><i></i><span>دۆخی دیمۆیی چالاکە</span></div>
+        <div class="status"><i></i><span>R-CENTER</span></div>
         <small>وەشانی سەرەتایی 1.0</small>
       </div>
     </aside>
@@ -50,7 +50,7 @@
         </div>
 
         <div id="view-dashboard" class="view active">
-          <div class="section-head"><div><h2>پوختەی کاروبار</h2><p>ئەمە داتای نموونەییە بۆ تاقیکردنەوە.</p></div><span class="demo-pill">دیمۆ</span></div>
+          <div class="section-head"><div><h2>پوختەی کاروبار</h2><p>داتای ئەم مۆبایلە.</p></div></div>
           <div class="stats-grid">
             <article class="stat-card"><div class="stat-top"><span>کۆی فرۆشتنی ئەمڕۆ</span><b class="stat-icon cyan">↗</b></div><strong id="todaySales">0 د.ع</strong><small class="muted">لە تۆمارەکانی ئەمڕۆ</small></article>
             <article class="stat-card"><div class="stat-top"><span>ژمارەی کاڵاکان</span><b class="stat-icon purple">▣</b></div><strong id="productCount">0</strong><small class="muted">کاڵای تۆمارکراو</small></article>
@@ -61,7 +61,6 @@
             <article class="panel"><div class="panel-head"><div><h3>دوایین فرۆشتنەکان</h3><p>کۆتا مامەڵە تۆمارکراوەکان</p></div><button class="text-btn" data-goto="sales">بینینی هەموو</button></div><div id="recentSales" class="empty-state">هێشتا هیچ فرۆشتنێک تۆمار نەکراوە.</div></article>
             <article class="panel quick-panel"><div class="panel-head"><div><h3>کرداری خێرا</h3><p>بە یەک کرتە دەست پێ بکە</p></div></div><button class="quick-action" data-goto="sales"><span class="qa-icon cyan">＋</span><span><b>فرۆشتنی نوێ</b><small>تۆمارکردنی فرۆشتن</small></span><i>←</i></button><button class="quick-action" data-goto="products"><span class="qa-icon purple">▣</span><span><b>زیادکردنی کاڵا</b><small>کاڵای نوێ بخەرە کۆگا</small></span><i>←</i></button><button class="quick-action" data-goto="customers"><span class="qa-icon orange">♙</span><span><b>کڕیاری نوێ</b><small>تۆمارکردنی کڕیار</small></span><i>←</i></button></article>
           </div>
-          <div class="notice"><b>هەنگاوی داهاتوو:</b> بۆ پاراستنی داتاکانت لەسەر هەموو ئامێرەکان، پێویستە پڕۆژەکە بە Supabase پەیوەست بکرێت. ئەم وەشانە دیمۆییە و داتا لەسەر هەمان وێبگەڕ دەپارێزێت.</div>
         </div>
 
         <form id="loginForm" class="panel block"><h3>چوونەژوورەوە بۆ شەفت و قاسە</h3><label>ئیمەیڵ<input id="email" type="email" required></label><label>وشەی نهێنی<input id="password" type="password" required></label><button class="primary-btn full">چوونەژوورەوە</button></form>
@@ -103,8 +102,7 @@
         </div>
 
         <div id="view-reports" class="view">
-          <div class="panel block"><h3>ڕاپۆرتی قازانج</h3><div class="chips"><button class="secondary-btn" id="weekBtn">ئەم هەفتەیە</button><button class="secondary-btn" id="monthBtn">ئەم مانگە</button></div><div class="two-fields"><label>لە<input type="date" id="from"></label><label>بۆ<input type="date" id="to"></label></div><button class="primary-btn full" id="rangeBtn">پیشاندان</button><div class="total-line"><span>کۆی قازانج</span><strong id="profitTotal">0</strong></div><div id="shiftList"></div></div>
-          <div class="section-head"><div><h2>ڕاپۆرتەکان</h2><p>پوختەی فرۆشتن و دۆخی کۆگا.</p></div><button class="secondary-btn" id="exportBtn">↓ هەناردەکردنی CSV</button></div>
+          <div class="section-head"><div><h2>ڕاپۆرتەکان</h2></div></div><div class="panel block" id="profitPanel"><h3>ڕاپۆرتی قازانج</h3><div class="chips"><button class="secondary-btn" id="weekBtn">ئەم هەفتەیە</button><button class="secondary-btn" id="monthBtn">ئەم مانگە</button></div><div class="two-fields"><label>لە<input type="date" id="from"></label><label>بۆ<input type="date" id="to"></label></div><button class="primary-btn full" id="rangeBtn">پیشاندان</button><div class="total-line"><span>کۆی قازانج</span><strong id="profitTotal">0</strong></div><div id="shiftList"></div></div><div class="section-head"><div><h2>فرۆشتن و کۆگا</h2><p>تەنها داتای ئەم مۆبایلە.</p></div><button class="secondary-btn" id="exportBtn">↓ هەناردەکردنی CSV</button></div>
           <div class="stats-grid"><article class="stat-card"><span>کۆی فرۆشتن</span><strong id="reportSales">0 د.ع</strong></article><article class="stat-card"><span>کۆی کاڵا</span><strong id="reportProducts">0</strong></article><article class="stat-card"><span>کاڵای کەم</span><strong id="lowStock">0</strong></article></div>
           <div class="panel"><h3>پوختەی فرۆشتن</h3><div id="reportSummary" class="empty-state">داتا دوای تۆمارکردنی فرۆشتن لێرە دەردەکەوێت.</div></div>
         </div>
@@ -120,10 +118,11 @@
 
   <dialog id="productDialog"><form method="dialog" id="productForm"><div class="dialog-head"><h3>زیادکردنی کاڵا</h3><button class="close-btn" type="button" onclick="this.closest('dialog').close()">×</button></div><label>ناوی کاڵا<input id="pName" required placeholder="بۆ نموونە: چارچێوەی iPhone"></label><label>کۆدی کاڵا / بارکۆد<input id="pCode" placeholder="بەتاڵ بهێڵەوە بۆ کۆدی خۆکار"></label><div class="two-fields"><label>نرخی فرۆشتن (د.ع)<input id="pPrice" type="number" min="0" required></label><label>بڕی کۆگا<input id="pQty" type="number" min="0" required></label></div><div class="dialog-actions"><button class="secondary-btn" type="button" onclick="this.closest('dialog').close()">پاشگەزبوونەوە</button><button class="primary-btn" id="saveProduct" value="default">پاشەکەوت</button></div></form></dialog>
   <dialog id="customerDialog"><form method="dialog" id="customerForm"><div class="dialog-head"><h3>زیادکردنی کڕیار</h3><button class="close-btn" type="button" onclick="this.closest('dialog').close()">×</button></div><label>ناوی کڕیار<input id="cName" required></label><label>ژمارەی مۆبایل<input id="cPhone" inputmode="tel"></label><div class="dialog-actions"><button class="secondary-btn" type="button" onclick="this.closest('dialog').close()">پاشگەزبوونەوە</button><button class="primary-btn" id="saveCustomer" value="default">پاشەکەوت</button></div></form></dialog>
+  <nav class="tabbar"><button class="tab" data-tab="shift"><span>◷</span>شەفت</button><button class="tab" data-tab="cashbox"><span>▥</span>قاسە</button><button class="tab" data-tab="reports"><span>▤</span>ڕاپۆرت</button><button class="tab" data-tab="sales"><span>↗</span>فرۆشتن</button></nav>
   <div id="toast" role="status"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-  <script src="shop.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+  <script src="shop.js?v=3"></script>
 </body>
 </html>

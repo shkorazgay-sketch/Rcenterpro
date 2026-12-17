@@ -5,7 +5,7 @@ let shift=null,entries=[];
 const when=d=>new Date(d).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'});
 const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const sum=(a,k)=>a.reduce((t,x)=>t+Number(x[k]),0);
-const row=(a,b,c='')=>`<div class="sale-row"><span>${a}</span><strong>${b}</strong>${c}</div>`;
+const row=(title,sub,amount,extra='',tone='')=>`<div class="item"><div><b>${title}</b><small>${sub}</small></div><div class="end"><strong class="${tone}">${amount}</strong>${extra}</div></div>`;
 async function q(req){const{data,error}=await req;if(error){toast('هەڵە: '+error.message);throw error}return data}
 // Supabase لە هەر داواکارییەکدا تا ١٠٠٠ ڕیز دەگەڕێنێتەوە
 async function all(make){let out=[];for(let i=0;;i+=1000){const d=await q(make().range(i,i+999));out=out.concat(d);if(d.length<1000)return out}}
@@ -17,7 +17,7 @@ async function loadShift(){
   if(shift){
     $('shiftInfo').textContent=`${shift.staff_name} — ${shift.period} — ${when(shift.opened_at)}`;
     $('shiftTotal').textContent=money(sum(entries,'profit'));
-    $('entryList').innerHTML=entries.slice().reverse().map(e=>row(esc(e.item+(e.brand?' — '+e.brand:'')),money(e.profit),`<button class="text-btn" data-del="${e.id}">سڕینەوە</button>`)).join('')||'هێشتا قازانجێک تۆمار نەکراوە.';
+    $('entryList').innerHTML=entries.slice().reverse().map(e=>row(esc(e.item),esc(e.brand||when(e.created_at)),money(e.profit),`<button class="text-btn" data-del="${e.id}">سڕینەوە</button>`)).join('')||'هێشتا قازانجێک تۆمار نەکراوە.';
   }
   const recent=await q(sb.from('shift_entries').select('item').order('created_at',{ascending:false}).limit(300));
   const count={};recent.forEach(e=>count[e.item]=(count[e.item]||0)+1);
@@ -26,7 +26,7 @@ async function loadShift(){
 async function loadCash(){
   const m=await all(()=>sb.from('cash_moves').select('*').order('created_at',{ascending:false}));
   $('cashNet').textContent=money(sum(m.filter(x=>x.direction==='in'),'amount')-sum(m.filter(x=>x.direction==='out'),'amount'));
-  $('cashList').innerHTML=m.slice(0,100).map(x=>row(esc(`${x.staff_name} — ${x.note||''} — ${when(x.created_at)}`),(x.direction==='in'?'هاتوو ':'دەرچوو ')+money(x.amount))).join('')||'هیچ جوڵەیەک نییە.';
+  $('cashList').innerHTML=m.slice(0,100).map(x=>row(esc(x.note||(x.direction==='in'?'خستنە ناو':'دەرهێنان')),esc(x.staff_name)+' · '+when(x.created_at),(x.direction==='in'?'+ ':'− ')+money(x.amount),'',x.direction)).join('')||'هیچ جوڵەیەک نییە.';
 }
 async function report(){
   const a=$('from').value,b=$('to').value;if(!a||!b||a>b){toast('بەروارەکان دروست نین');return}
@@ -34,7 +34,7 @@ async function report(){
   const e=await all(()=>sb.from('shift_entries').select('*').gte('created_at',start).lte('created_at',end).order('created_at'));
   const s=await all(()=>sb.from('cash_shifts').select('*').gte('opened_at',start).lte('opened_at',end).order('opened_at',{ascending:false}));
   $('profitTotal').textContent=money(sum(e,'profit'));
-  $('shiftList').innerHTML=s.map(x=>row(esc(`${x.staff_name} — ${x.period} — ${when(x.opened_at)}${x.note?' — '+x.note:''}`),'قازانج '+money(sum(e.filter(y=>y.shift_id===x.id),'profit')),x.closed_at?`<span>پارەی ژمێردراو ${money(x.closing_cash)}</span>`:'<span>کراوەیە</span>')).join('')||'لەم ماوەیەدا هیچ شەفتێک نییە.';
+  $('shiftList').innerHTML=s.map(x=>row(esc(x.staff_name+' · '+x.period),when(x.opened_at)+(x.note?' · '+esc(x.note):''),money(sum(e.filter(y=>y.shift_id===x.id),'profit')),`<small>${x.closed_at?'قاسە: '+money(x.closing_cash):'کراوەیە'}</small>`)).join('')||'لەم ماوەیەدا هیچ شەفتێک نییە.';
 }
 function range(kind){const n=new Date(),f=new Date(n);if(kind==='week')f.setDate(n.getDate()-(n.getDay()+1)%7);else f.setDate(1);$('from').value=day(f);$('to').value=day(n);report()}
 
@@ -54,8 +54,9 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 async function start(){
   if(!sb)return;
   if(!(await sb.auth.getSession()).data.session)return;
-  $('loginForm').hidden=true;
+  $('loginForm').hidden=true;document.body.classList.remove('locked');
   await loadShift();await loadCash();
 }
+document.querySelector('.nav-item[data-view="shift"]').click();
 start();
 })();

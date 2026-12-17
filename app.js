@@ -7,7 +7,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
 function money(n){return new Intl.NumberFormat('en-US').format(Number(n)||0)+' د.ع'}
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
 const titles={shift:'شەفت و قازانج',cashbox:'قاسە',dashboard:'داشبۆرد',products:'کاڵاکان و کۆگا',sales:'فرۆشتن (POS)',customers:'کڕیار و قەرز',partners:'هاوبەشەکان',reports:'ڕاپۆرتەکان',settings:'ڕێکخستن'};
-function go(view){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$('view-'+view).classList.add('active');document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('pageTitle').textContent=titles[view];$('sidebar').classList.remove('open');if(view==='sales')updateSaleTotal()}
+function go(view){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$('view-'+view).classList.add('active');document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('pageTitle').textContent=titles[view];document.body.dataset.page=view;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===view));scrollTo(0,0);$('sidebar').classList.remove('open');if(view==='sales')updateSaleTotal()}
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
 $('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
@@ -32,3 +32,4 @@ $('saveSettings').onclick=()=>{db.shopName=$('shopName').value.trim()||'R-CENTER
 $('resetDemo').onclick=()=>{if(confirm('هەموو داتای دیمۆ بسڕدرێتەوە؟')){db=structuredClone(initial);save();toast('داتای دیمۆ سڕایەوە')}};
 $('exportBtn').onclick=()=>{const rows=[['Date','Product','Quantity','Total IQD','Customer','Payment'],...db.sales.map(s=>[s.date,s.product,s.qty,s.total,s.customer,s.payment])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='rcenterpro-sales.csv';a.click();URL.revokeObjectURL(a.href)};
 renderAll();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>document.querySelector(`.nav-item[data-view="${b.dataset.tab}"]`).click());
