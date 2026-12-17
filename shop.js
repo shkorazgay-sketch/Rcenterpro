@@ -2,10 +2,12 @@
 const ready=window.supabase&&!SUPABASE_URL.includes('YOUR-');
 const sb=ready?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let shift=null,entries=[];
+window.sb=sb;
 const when=d=>new Date(d).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'});
 const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const sum=(a,k)=>a.reduce((t,x)=>t+Number(x[k]),0);
 const row=(title,sub,amount,extra='',tone='')=>`<div class="item"><div><b>${title}</b><small>${sub}</small></div><div class="end"><strong class="${tone}">${amount}</strong>${extra}</div></div>`;
+window.q=q;window.all=all;
 async function q(req){const{data,error}=await req;if(error){toast('هەڵە: '+error.message);throw error}return data}
 // Supabase لە هەر داواکارییەکدا تا ١٠٠٠ ڕیز دەگەڕێنێتەوە
 async function all(make){let out=[];for(let i=0;;i+=1000){const d=await q(make().range(i,i+999));out=out.concat(d);if(d.length<1000)return out}}
@@ -49,13 +51,13 @@ submit('cashForm',async f=>{await q(sb.from('cash_moves').insert({direction:$('d
 $('shortcuts').onclick=e=>{const n=e.target.dataset.item;if(n){$('item').value=n;$('profit').focus()}};
 $('entryList').onclick=async e=>{const id=e.target.dataset.del;if(id&&confirm('بسڕدرێتەوە؟')){await q(sb.from('shift_entries').delete().eq('id',id));await loadShift()}};
 $('weekBtn').onclick=()=>sb&&range('week');$('monthBtn').onclick=()=>sb&&range('month');$('rangeBtn').onclick=()=>sb&&report();
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if($('loginForm').hidden){if(b.dataset.view==='shift')loadShift();if(b.dataset.view==='cashbox')loadCash();if(b.dataset.view==='reports')range('month')}}));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if($('loginForm').hidden){if(b.dataset.view==='shift')loadShift();if(b.dataset.view==='cashbox')loadCash();if(b.dataset.view==='reports')range('month');if(['dashboard','products','sales','customers','reports'].includes(b.dataset.view))loadStore()}}));
 
 async function start(){
   if(!sb)return;
   if(!(await sb.auth.getSession()).data.session)return;
   $('loginForm').hidden=true;document.body.classList.remove('locked');
-  await loadShift();await loadCash();
+  await loadShift();await loadCash();await loadStore();
 }
 document.querySelector('.nav-item[data-view="shift"]').click();
 start();

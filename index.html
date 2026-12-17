@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body class="locked" data-page="shift">
   <div class="app-shell">
@@ -50,7 +50,7 @@
         </div>
 
         <div id="view-dashboard" class="view active">
-          <div class="section-head"><div><h2>پوختەی کاروبار</h2><p>داتای ئەم مۆبایلە.</p></div></div>
+          <div class="section-head"><div><h2>پوختەی کاروبار</h2><p>پوختەی ئەمڕۆ.</p></div></div>
           <div class="stats-grid">
             <article class="stat-card"><div class="stat-top"><span>کۆی فرۆشتنی ئەمڕۆ</span><b class="stat-icon cyan">↗</b></div><strong id="todaySales">0 د.ع</strong><small class="muted">لە تۆمارەکانی ئەمڕۆ</small></article>
             <article class="stat-card"><div class="stat-top"><span>ژمارەی کاڵاکان</span><b class="stat-icon purple">▣</b></div><strong id="productCount">0</strong><small class="muted">کاڵای تۆمارکراو</small></article>
@@ -63,7 +63,7 @@
           </div>
         </div>
 
-        <form id="loginForm" class="panel block"><h3>چوونەژوورەوە بۆ شەفت و قاسە</h3><label>ئیمەیڵ<input id="email" type="email" required></label><label>وشەی نهێنی<input id="password" type="password" required></label><button class="primary-btn full">چوونەژوورەوە</button></form>
+        <form id="loginForm" class="panel block"><h3>چوونەژوورەوە </h3><label>ئیمەیڵ<input id="email" type="email" required></label><label>وشەی نهێنی<input id="password" type="password" required></label><button class="primary-btn full">چوونەژوورەوە</button></form>
         <div id="view-shift" class="view">
           <form id="openForm" class="panel block"><h3>کردنەوەی شەفت</h3><label>ناو<select id="staff"><option>شکۆ</option><option>کارزان</option></select></label><label>کات<select id="period"><option>ڕۆژ</option><option>شەو</option></select></label><label>پارەی سەرەتای قاسە<input id="openCash" type="number" min="0"></label><button class="primary-btn full">کردنەوە</button></form>
           <div id="activeBox" hidden>
@@ -85,7 +85,7 @@
 
         <div id="view-sales" class="view">
           <div class="section-head"><div><h2>فرۆشتن (POS)</h2><p>مامەڵەی فرۆشتن بە شێوەیەکی خێرا تۆمار بکە.</p></div></div>
-          <div class="pos-layout"><article class="panel"><h3>وردەکاری فرۆشتن</h3><label>کاڵا<select id="saleProduct"></select></label><label>ژمارە<input type="number" min="1" value="1" id="saleQty"></label><label>ناوی کڕیار (ئارەزوومەندانە)<input id="saleCustomer" placeholder="ناوی کڕیار"></label><label>شێوازی پارەدان<select id="salePayment"><option value="cash">نەقد</option><option value="debt">قەرز</option></select></label><div class="total-line"><span>کۆی گشتی</span><strong id="saleTotal">0 د.ع</strong></div><button class="primary-btn full" id="completeSale">تۆمارکردنی فرۆشتن</button></article><article class="panel"><h3>تێبینی</h3><p class="muted">لە وەشانی دیمۆدا، فرۆشتنەکان لە ناو ئەم وێبگەڕەدا هەڵدەگیرێن. پێش بەکارهێنانی ڕاستەقینە، پەیوەندی داتابەیس چالاک دەکەین.</p><div class="notice compact">ئەگەر کاڵا لە کۆگا نەبێت، سیستەم ڕێگە بە فرۆشتنی نادات.</div></article></div>
+          <div class="pos-layout"><article class="panel"><h3>وردەکاری فرۆشتن</h3><label>کاڵا<select id="saleProduct"></select></label><label>ژمارە<input type="number" min="1" value="1" id="saleQty"></label><label>ناوی کڕیار (ئارەزوومەندانە)<input id="saleCustomer" placeholder="ناوی کڕیار"></label><label>شێوازی پارەدان<select id="salePayment"><option value="cash">نەقد</option><option value="debt">قەرز</option></select></label><div class="total-line"><span>کۆی گشتی</span><strong id="saleTotal">0 د.ع</strong></div><button class="primary-btn full" id="completeSale">تۆمارکردنی فرۆشتن</button></article><article class="panel"><h3>تێبینی</h3><p class="muted">فرۆشتنەکان لە هەردوو مۆبایلەکەدا دەردەکەون.</p><div class="notice compact">ئەگەر کاڵا لە کۆگا نەبێت، سیستەم ڕێگە بە فرۆشتنی نادات.</div></article></div>
           <div class="panel sales-history"><h3>مێژووی فرۆشتن</h3><div id="salesHistory" class="empty-state">هێشتا هیچ فرۆشتنێک نییە.</div></div>
         </div>
 
@@ -102,14 +102,14 @@
         </div>
 
         <div id="view-reports" class="view">
-          <div class="section-head"><div><h2>ڕاپۆرتەکان</h2></div></div><div class="panel block" id="profitPanel"><h3>ڕاپۆرتی قازانج</h3><div class="chips"><button class="secondary-btn" id="weekBtn">ئەم هەفتەیە</button><button class="secondary-btn" id="monthBtn">ئەم مانگە</button></div><div class="two-fields"><label>لە<input type="date" id="from"></label><label>بۆ<input type="date" id="to"></label></div><button class="primary-btn full" id="rangeBtn">پیشاندان</button><div class="total-line"><span>کۆی قازانج</span><strong id="profitTotal">0</strong></div><div id="shiftList"></div></div><div class="section-head"><div><h2>فرۆشتن و کۆگا</h2><p>تەنها داتای ئەم مۆبایلە.</p></div><button class="secondary-btn" id="exportBtn">↓ هەناردەکردنی CSV</button></div>
+          <div class="section-head"><div><h2>ڕاپۆرتەکان</h2></div></div><div class="panel block" id="profitPanel"><h3>ڕاپۆرتی قازانج</h3><div class="chips"><button class="secondary-btn" id="weekBtn">ئەم هەفتەیە</button><button class="secondary-btn" id="monthBtn">ئەم مانگە</button></div><div class="two-fields"><label>لە<input type="date" id="from"></label><label>بۆ<input type="date" id="to"></label></div><button class="primary-btn full" id="rangeBtn">پیشاندان</button><div class="total-line"><span>کۆی قازانج</span><strong id="profitTotal">0</strong></div><div id="shiftList"></div></div><div class="section-head"><div><h2>فرۆشتن و کۆگا</h2><p>لە هەموو ئامێرەکانەوە.</p></div><button class="secondary-btn" id="exportBtn">↓ هەناردەکردنی CSV</button></div>
           <div class="stats-grid"><article class="stat-card"><span>کۆی فرۆشتن</span><strong id="reportSales">0 د.ع</strong></article><article class="stat-card"><span>کۆی کاڵا</span><strong id="reportProducts">0</strong></article><article class="stat-card"><span>کاڵای کەم</span><strong id="lowStock">0</strong></article></div>
           <div class="panel"><h3>پوختەی فرۆشتن</h3><div id="reportSummary" class="empty-state">داتا دوای تۆمارکردنی فرۆشتن لێرە دەردەکەوێت.</div></div>
         </div>
 
         <div id="view-settings" class="view">
           <div class="section-head"><div><h2>ڕێکخستن</h2><p>زانیارییە بنەڕەتییەکانی سیستەم.</p></div></div>
-          <div class="settings-grid"><article class="panel"><h3>زانیاری دووکان</h3><label>ناوی دووکان<input id="shopName" value="R-CENTER"></label><label>دراو<select id="currency"><option value="IQD">دیناری عێراقی (د.ع)</option></select></label><button class="primary-btn" id="saveSettings">پاشەکەوتکردن</button></article><article class="panel"><h3>دۆخی سیستەم</h3><p class="muted">وەشانی ئێستا: دیمۆی ناوخۆیی</p><p class="muted">داتاکان لە localStorageی ئەم وێبگەڕەدا دەپارێزرێن.</p><button class="danger-btn" id="resetDemo">سڕینەوەی داتای دیمۆ</button></article></div>
+          <div class="settings-grid"><article class="panel"><h3>زانیاری دووکان</h3><label>ناوی دووکان<input id="shopName" value="R-CENTER"></label><label>دراو<select id="currency"><option value="IQD">دیناری عێراقی (د.ع)</option></select></label><button class="primary-btn" id="saveSettings">پاشەکەوتکردن</button></article><article class="panel"><h3>دۆخی سیستەم</h3><p class="muted">داتاکان لە Supabase دەپارێزرێن.</p><p class="muted"></p></article></div>
         </div>
       </section>
       <footer>© 2026 R-CENTER PRO <span>دروستکراوە بۆ بەڕێوەبردنی کاروباری دووکان</span></footer>
@@ -121,8 +121,8 @@
   <nav class="tabbar"><button class="tab" data-tab="shift"><span>◷</span>شەفت</button><button class="tab" data-tab="cashbox"><span>▥</span>قاسە</button><button class="tab" data-tab="reports"><span>▤</span>ڕاپۆرت</button><button class="tab" data-tab="sales"><span>↗</span>فرۆشتن</button></nav>
   <div id="toast" role="status"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js?v=3"></script>
-  <script src="app.js?v=3"></script>
-  <script src="shop.js?v=3"></script>
+  <script src="config.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+  <script src="shop.js?v=4"></script>
 </body>
 </html>

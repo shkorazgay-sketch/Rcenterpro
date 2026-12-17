@@ -26,3 +26,4 @@ body.locked #view-shift,body.locked #view-cashbox,body.locked #profitPanel{displ
 .tab span{display:block;font-size:19px}.tab.active{background:#e0f8fa;color:#087f8d;font-weight:700}
 footer{display:none}.content{padding-bottom:100px}#toast{bottom:90px}
 }
+body.locked .view{display:none}body.locked #loginForm:not([hidden]){display:block!important}
