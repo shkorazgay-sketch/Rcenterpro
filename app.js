@@ -48,13 +48,13 @@ const VIEWS={
   card('پارەی ژمێردراوی شەفتەکان',S.shifts.filter(s=>s.closed_at).map(s=>row(`${s.staff_name} · ${s.period}`,when(s.closed_at),money(s.closing_cash),acts('shift',s.id))).join(''))},
  more(){return Object.entries(SUB).map(([k,t])=>`<button class="btn soft" data-a="go" data-k="${k}">${t}</button>`).join('')},
  products(){return add('product','زیادکردنی کاڵا')+'<br><br>'+card('کاڵاکان',S.products.map(p=>row(p.name,`کڕین ${money(p.purchase_price)} · ماوە ${p.quantity}`,money(p.sale_price),acts('product',p.id),p.quantity<5?'neg':'')).join(''))},
- customers(){return add('customer','کڕیاری نوێ')+'<br><br>'+card('کڕیارەکان',S.customers.map(c=>row(c.name,c.phone||'',money(debtOf(c.id)),(debtOf(c.id)>0?`<button class="icon pos" aria-label="دانەوەی قەرز" data-a="pay" data-id="${c.id}">﹩</button>`:'')+acts('customer',c.id))).join(''))+
-  card('دانەوەکانی قەرز',S.debts.filter(d=>d.amount<0).map(d=>row(S.customers.find(c=>c.id===d.customer_id)?.name,when(d.created_at),money(-d.amount),acts('debt',d.id),'pos')).join(''))},
+ customers(){return add('customer','زیادکردنی قەرزدار')+'<br><br>'+card('کڕیارەکان',S.customers.map(c=>row(c.name,c.phone||'',money(debtOf(c.id)),(debtOf(c.id)>0?`<button class="icon pos" aria-label="دانەوەی قەرز" data-a="pay" data-id="${c.id}">﹩</button>`:'')+`<button class="icon" aria-label="زیادکردنی قەرز" data-a="owe" data-id="${c.id}">＋</button>`+acts('customer',c.id))).join(''))+
+  card('قەرز و دانەوەکان',S.debts.filter(d=>!d.sale_id).map(d=>row(S.customers.find(c=>c.id===d.customer_id)?.name,(d.amount<0?'دانەوە':'قەرز'+(d.note?' · '+d.note:''))+' · '+when(d.created_at),money(Math.abs(d.amount)),acts('debt',d.id),d.amount<0?'pos':'neg')).join(''))},
  reports(){const In=d=>{const x=day(new Date(d));return x>=from&&x<=to},list=S.shifts.filter(s=>In(s.opened_at)),total=a=>sum(a,s=>profitOf(s.id));
   const item=e=>{const n=S.sales.find(s=>s.id===e.sale_id)?.sale_items[0]?.quantity;return row(e.item+(n>1?' × '+n:''),(e.sale_id?'فرۆشتن':'')+(e.brand?' '+e.brand:''),money(e.profit),e.sale_id?'':acts('entry',e.id),e.profit<0?'neg':'pos')};
-  return `<section class="card"><div class="pair"><button class="btn soft" data-a="range" data-k="week">ئەم هەفتەیە</button><button class="btn soft" data-a="range" data-k="month">ئەم مانگە</button></div><br><div class="pair"><label>لە<input type="date" id="from" value="${from}"></label><label>بۆ<input type="date" id="to" value="${to}"></label></div></section>`+
+  return `<section class="card"><div class="pair"><button class="btn soft" data-a="range" data-k="week">ئەم هەفتەیە</button><button class="btn soft" data-a="range" data-k="month">ئەم مانگە</button></div><button class="btn soft" data-a="range" data-k="last">مانگی پێشوو</button><br><div class="pair"><label>لە<input type="date" id="from" value="${from}"></label><label>بۆ<input type="date" id="to" value="${to}"></label></div></section>`+
   `<div class="hero split"><div><small>کۆی قازانج</small><strong>${money(total(list))}</strong><small>${from} — ${to}</small></div><ul>${NAMES.map(n=>`<li><span>${n}</span><b>${money(total(list.filter(s=>s.staff_name===n)))}</b></li>`).join('')}</ul></div>`+
-  (list.map(s=>`<section class="card">${shiftRow(s)}<div class="items">${S.entries.filter(e=>e.shift_id===s.id).map(item).join('')||'<small>هیچ کاڵایەک تۆمار نەکراوە.</small>'}</div></section>`).join('')||card('شەفتەکان',''))+'<button class="btn soft" data-a="csv">هەناردەکردنی CSV</button>'}
+  (list.map(s=>`<section class="card">${shiftRow(s)}<div class="items">${S.entries.filter(e=>e.shift_id===s.id).map(item).join('')||'<small>هیچ کاڵایەک تۆمار نەکراوە.</small>'}</div></section>`).join('')||card('شەفتەکان',''))+'<button class="btn" data-a="pdf">داگرتنی ڕاپۆرت (PDF)</button><button class="btn danger" data-a="purge">سڕینەوەی داتای ئەم ماوەیە</button>'}
 };
 function draw(){$('title').textContent=(TABS[view]?.[0])||SUB[view];$('main').innerHTML=VIEWS[view]();
   $('tabs').innerHTML=Object.entries(TABS).map(([k,[t,d]])=>`<button class="${k===view||(k==='more'&&SUB[view])?'on':''}" data-a="go" data-k="${k}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</button>`).join('')}
@@ -73,13 +73,17 @@ function edit(k,id,preset){const r=id?S[LIST[k]].find(x=>x.id===id):{};
   if(k==='entry')return form('قازانج',[['item','کاڵا',r.item??preset],['brand','براند (ئارەزوومەندانە)',r.brand,'text',1],['profit','قازانج',r.profit,'number']],d=>write(id?d:{...d,shift_id:open_().id}));
   if(k==='move')return form('جوڵەی قاسە',[['direction','جۆر',r.direction,[['in','خستنە ناو'],['out','دەرهێنان']]],['amount','بڕ',r.amount,'number'],['staff_name','ناو',r.staff_name,names],['note','تێبینی',r.note,'text',1]],write);
   if(k==='product')return form('کاڵا',[['name','ناو',r.name],['purchase_price','نرخی کڕین',r.purchase_price,'number'],['sale_price','نرخی فرۆشتن',r.sale_price,'number'],['quantity','بڕی کۆگا',r.quantity,'number']],write);
-  if(k==='customer')return form('کڕیار',[['name','ناو',r.name],['phone','مۆبایل',r.phone,'tel',1]],write);
-  if(k==='debt')return form('دانەوەی قەرز',[['amount','بڕ',-r.amount,'number']],d=>write({amount:-Math.abs(d.amount)}));
+  if(k==='customer'&&id)return form('کڕیار',[['name','ناو',r.name],['phone','مۆبایل',r.phone,'tel',1]],write);
+  if(k==='customer')return form('قەرزداری نوێ',[['name','ناوی قەرزدار',''],['phone','مۆبایل','','tel',1],['amount','بڕی قەرز','','number',1],['note','تێبینی (چی بردووە)','','text',1]],async d=>{
+    const name=d.name.trim();let c=S.customers.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
+    if(!c)[c]=await q(sb.from('customers').insert({name,phone:d.phone}).select());
+    if(+d.amount>0)await q(sb.from('customer_debts').insert({customer_id:c.id,amount:+d.amount,note:d.note}))});
+  if(k==='debt')return form(r.amount<0?'دانەوەی قەرز':'قەرز',[['amount','بڕ',Math.abs(r.amount),'number'],['note','تێبینی',r.note,'text',1]],d=>write({amount:Math.sign(r.amount)*Math.abs(d.amount),note:d.note}));
   if(k==='sale'&&id){const i=r.sale_items[0];return form('دەستکاری فرۆشتن',[['qty','ژمارە',i.quantity,'number'],['price','نرخی دانە',i.unit_price,'number']],d=>q(sb.rpc('edit_sale',{p_sale:id,p_qty:+d.qty,p_price:+d.price})))}
   if(!open_())return toast('سەرەتا شەفتێک بکەرەوە');
   if(!S.products.length)return toast('سەرەتا کاڵا زیاد بکە');
   form('فرۆشتنی نوێ',[['p','کاڵا','',S.products.map(p=>[p.id,`${p.name} — ${money(p.sale_price)} (${p.quantity})`])],['n','ژمارە',1,'number'],['c','ناوی کڕیار (بۆ قەرز پێویستە)','','text',1],['m','پارەدان','cash',[['cash','نەقد'],['debt','قەرز']]]],d=>q(sb.rpc('make_sale',{p_product:d.p,p_qty:+d.n,p_customer:d.c,p_payment:d.m})))}
-function range(k){const n=new Date(),f=new Date(n);k==='week'?f.setDate(n.getDate()-(n.getDay()+1)%7):f.setDate(1);from=day(f);to=day(n)}
+function range(k){const n=new Date(),f=new Date(n);if(k==='last'){from=day(new Date(n.getFullYear(),n.getMonth()-1,1));to=day(new Date(n.getFullYear(),n.getMonth(),0));return}k==='week'?f.setDate(n.getDate()-(n.getDay()+1)%7):f.setDate(1);from=day(f);to=day(n)}
 async function act({a,k,id}){
   if(a==='go'){view=k;draw();scrollTo(0,0);return load()}
   if(a==='range'){range(k);return draw()}
@@ -89,9 +93,21 @@ async function act({a,k,id}){
     await q(k==='sale'?sb.rpc('drop_sale',{p_sale:id}):sb.from(TABLE[k]).delete().eq('id',id));return load()}
   if(a==='close')return form('داخستنی شەفت',[['closing_cash','پارەی ژمێردراو','','number'],['note','تێبینی','','text',1]],d=>q(sb.from('cash_shifts').update({...d,closed_at:new Date().toISOString()}).eq('id',open_().id)));
   if(a==='pay')return form('دانەوەی قەرز',[['amount','بڕ',debtOf(id),'number']],async d=>{if(!(+d.amount>0&&+d.amount<=debtOf(id))){toast('بڕەکە دروست نییە');throw 0}await q(sb.from('customer_debts').insert({customer_id:id,amount:-d.amount,note:'دانەوە'}))});
-  if(a==='csv'){const rows=[['Date','Item','Profit'],...S.entries.filter(e=>{const x=day(new Date(e.created_at));return x>=from&&x<=to}).map(e=>[e.created_at,e.item,e.profit])];
-    const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));l.download='rcenter.csv';l.click()}
+  if(a==='owe')return form('زیادکردنی قەرز',[['amount','بڕ','','number'],['note','تێبینی','','text',1]],async d=>{if(!(+d.amount>0)){toast('بڕەکە دروست نییە');throw 0}await q(sb.from('customer_debts').insert({customer_id:id,amount:+d.amount,note:d.note}))});
+  if(a==='pdf')return pdf();
+  if(a==='purge')return form(`سڕینەوەی داتا: ${from} — ${to}`,[['ok','سەرەتا PDF دابگرە. ئەمە ناگەڕێتەوە. بۆ دڵنیابوون بنووسە: سڕینەوە','']],async d=>{
+    if(d.ok.trim()!=='سڕینەوە'){toast('وشەکە دروست نییە');throw 0}
+    await q(sb.rpc('purge',{p_from:new Date(from+'T00:00').toISOString(),p_to:new Date(to+'T23:59:59.999').toISOString()}));toast('داتاکە سڕایەوە')});
 }
+function pdf(){const In=d=>{const x=day(new Date(d));return x>=from&&x<=to},list=S.shifts.filter(s=>In(s.opened_at)).reverse(),total=a=>sum(a,s=>profitOf(s.id));
+  const table=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('print').innerHTML=`<h1>RCENTER — ڕاپۆرت</h1><p>${from} — ${to}</p><h2>کۆی قازانج: ${money(total(list))}</h2>`+
+  table(['ناو','قازانج'],NAMES.map(n=>[n,money(total(list.filter(s=>s.staff_name===n)))]))+
+  list.map(s=>`<h3>${esc(s.staff_name)} · ${esc(s.period)} · ${when(s.opened_at)}</h3><p>قازانج: ${money(profitOf(s.id))} — پارەی ژمێردراو: ${s.closed_at?money(s.closing_cash):'کراوەیە'}${s.note?' — '+esc(s.note):''}</p>`+
+    table(['کاڵا','قازانج'],S.entries.filter(e=>e.shift_id===s.id).map(e=>[esc(e.item+(e.brand?' '+e.brand:'')),money(e.profit)]))).join('')+
+  '<h3>جوڵەی قاسە</h3>'+table(['بەروار','ناو','تێبینی','بڕ'],S.moves.filter(m=>In(m.created_at)).map(m=>[when(m.created_at),esc(m.staff_name),esc(m.note),(m.direction==='in'?'هاتوو ':'دەرچوو ')+money(m.amount)]))+
+  `<p>کۆی قەرزی ئێستا: ${money(sum(S.debts,d=>d.amount))}</p>`;
+  window.print()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset)});
 $('main').addEventListener('change',e=>{if(e.target.id==='from'||e.target.id==='to'){from=$('from').value;to=$('to').value;draw()}});
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};

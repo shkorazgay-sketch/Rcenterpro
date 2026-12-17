@@ -31,3 +31,7 @@ dialog{border:0;border-radius:26px;padding:20px;width:min(460px,calc(100% - 24px
 .split ul{list-style:none;margin:0;padding:0;min-width:42%}.split li{padding:4px 0}.split li+li{border-top:1px solid #ffffff26}
 .split li span{display:block;font-size:12px;opacity:.75}.split li b{font-size:15px}
 .items{padding-inline-start:12px;border-inline-start:3px solid var(--gold)}
+.btn.danger{background:#fdeceb;color:var(--red)}
+#print{display:none}
+@media print{body{background:#fff}header,main,nav,dialog,#toast{display:none!important}#print{display:block;font-size:12px}
+#print h1,#print h2,#print h3{margin:10px 0 4px}#print table{width:100%;border-collapse:collapse}#print th,#print td{border:1px solid #999;padding:4px 8px;text-align:right}#print tr{break-inside:avoid}#print h3{break-after:avoid}@page{margin:14mm}}
