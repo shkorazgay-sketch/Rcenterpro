@@ -1,5 +1,5 @@
 const $=i=>document.getElementById(i),sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const NAMES=['شکۆ','کارزان'],ITEMS=['کێبڵ','کەللە','باڵانس','حەقدەست','شەحنی کامل','دەفتەر','قەڵەم','درع','درعی کامێرا','بەرگ','Apple ID'];
+const NAMES=['شکۆ','کارزان','هەردووکمان'],ITEMS=['کێبڵ','کەللە','باڵانس','حەقدەست','شەحنی کامل','دەفتەر','قەڵەم','درع','درعی کامێرا','بەرگ','Apple ID'];
 const TABS={home:['سەرەکی','M3 11l9-8 9 8M5 10v10h14V10'],shift:['شەفت','M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18'],sales:['فرۆشتن','M4 5h2l2 10h10l2-7H7M9 20h.1M18 20h.1'],cash:['قاسە','M3 7h18v12H3zM3 11h18M16 15h2'],more:['زیاتر','M5 12h.1M12 12h.1M19 12h.1']};
 const SUB={products:'کاڵا و کۆگا',customers:'کڕیار و قەرز',reports:'ڕاپۆرتەکان'};
 let S={},view='home',from,to;
@@ -50,9 +50,11 @@ const VIEWS={
  products(){return add('product','زیادکردنی کاڵا')+'<br><br>'+card('کاڵاکان',S.products.map(p=>row(p.name,`کڕین ${money(p.purchase_price)} · ماوە ${p.quantity}`,money(p.sale_price),acts('product',p.id),p.quantity<5?'neg':'')).join(''))},
  customers(){return add('customer','کڕیاری نوێ')+'<br><br>'+card('کڕیارەکان',S.customers.map(c=>row(c.name,c.phone||'',money(debtOf(c.id)),(debtOf(c.id)>0?`<button class="icon pos" aria-label="دانەوەی قەرز" data-a="pay" data-id="${c.id}">﹩</button>`:'')+acts('customer',c.id))).join(''))+
   card('دانەوەکانی قەرز',S.debts.filter(d=>d.amount<0).map(d=>row(S.customers.find(c=>c.id===d.customer_id)?.name,when(d.created_at),money(-d.amount),acts('debt',d.id),'pos')).join(''))},
- reports(){const In=d=>{const x=day(new Date(d));return x>=from&&x<=to},e=S.entries.filter(x=>In(x.created_at));
+ reports(){const In=d=>{const x=day(new Date(d));return x>=from&&x<=to},list=S.shifts.filter(s=>In(s.opened_at)),total=a=>sum(a,s=>profitOf(s.id));
+  const item=e=>{const n=S.sales.find(s=>s.id===e.sale_id)?.sale_items[0]?.quantity;return row(e.item+(n>1?' × '+n:''),(e.sale_id?'فرۆشتن':'')+(e.brand?' '+e.brand:''),money(e.profit),e.sale_id?'':acts('entry',e.id),e.profit<0?'neg':'pos')};
   return `<section class="card"><div class="pair"><button class="btn soft" data-a="range" data-k="week">ئەم هەفتەیە</button><button class="btn soft" data-a="range" data-k="month">ئەم مانگە</button></div><br><div class="pair"><label>لە<input type="date" id="from" value="${from}"></label><label>بۆ<input type="date" id="to" value="${to}"></label></div></section>`+
-  hero('کۆی قازانج',sum(e,x=>x.profit),`${from} — ${to}`)+card('شەفتەکان',S.shifts.filter(s=>In(s.opened_at)).map(shiftRow).join(''))+card('قازانجەکان',e.map(entryRow).join(''))+'<button class="btn soft" data-a="csv">هەناردەکردنی CSV</button>'}
+  `<div class="hero split"><div><small>کۆی قازانج</small><strong>${money(total(list))}</strong><small>${from} — ${to}</small></div><ul>${NAMES.map(n=>`<li><span>${n}</span><b>${money(total(list.filter(s=>s.staff_name===n)))}</b></li>`).join('')}</ul></div>`+
+  (list.map(s=>`<section class="card">${shiftRow(s)}<div class="items">${S.entries.filter(e=>e.shift_id===s.id).map(item).join('')||'<small>هیچ کاڵایەک تۆمار نەکراوە.</small>'}</div></section>`).join('')||card('شەفتەکان',''))+'<button class="btn soft" data-a="csv">هەناردەکردنی CSV</button>'}
 };
 function draw(){$('title').textContent=(TABS[view]?.[0])||SUB[view];$('main').innerHTML=VIEWS[view]();
   $('tabs').innerHTML=Object.entries(TABS).map(([k,[t,d]])=>`<button class="${k===view||(k==='more'&&SUB[view])?'on':''}" data-a="go" data-k="${k}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</button>`).join('')}
@@ -61,13 +63,13 @@ function form(title,fields,save){const d=$('dlg');
   d.innerHTML=`<form><h3>${title}</h3>${fields.map(([n,l,v='',type='text',opt])=>`<label>${l}${Array.isArray(type)?`<select name="${n}">${type.map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input name="${n}" type="${type}" ${type==='number'?'inputmode="decimal" step="any"':''} value="${esc(v)}" ${opt?'':'required'}>`}</label>`).join('')}<button class="btn">پاشەکەوت</button><button type="button" class="btn soft">پاشگەزبوونەوە</button></form>`;
   d.querySelector('.soft').onclick=()=>d.close();
   d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;if(b)b.disabled=true;try{await save(Object.fromEntries(new FormData(ev.target)));d.close();await load()}finally{if(b)b.disabled=false}};
-  d.showModal()}
+  d.showModal();if(d.querySelector('[name=item]')?.value)d.querySelector('[name=profit]').focus()}
 const names=NAMES.map(n=>[n,n]);
 const TABLE={shift:'cash_shifts',entry:'shift_entries',move:'cash_moves',product:'products',customer:'customers',debt:'customer_debts'};
 const LIST={shift:'shifts',entry:'entries',move:'moves',product:'products',customer:'customers',debt:'debts',sale:'sales'};
 function edit(k,id,preset){const r=id?S[LIST[k]].find(x=>x.id===id):{};
   const write=data=>q(id?sb.from(TABLE[k]).update(data).eq('id',id):sb.from(TABLE[k]).insert(data));
-  if(k==='shift')return form('شەفت',[['staff_name','ناو',r.staff_name,names],['period','کات',r.period,[['ڕۆژ','ڕۆژ'],['شەو','شەو']]],['opening_cash','پارەی سەرەتا',r.opening_cash??0,'number'],...(r.closed_at?[['closing_cash','پارەی ژمێردراو',r.closing_cash,'number'],['note','تێبینی',r.note,'text',1]]:[])],write);
+  if(k==='shift')return form('شەفت',[['staff_name','ناو',r.staff_name,names],['period','کات',r.period,[['ڕۆژ','ڕۆژ'],['شەو','شەو']]],...(r.closed_at?[['closing_cash','پارەی ژمێردراو',r.closing_cash,'number'],['note','تێبینی',r.note,'text',1]]:[])],write);
   if(k==='entry')return form('قازانج',[['item','کاڵا',r.item??preset],['brand','براند (ئارەزوومەندانە)',r.brand,'text',1],['profit','قازانج',r.profit,'number']],d=>write(id?d:{...d,shift_id:open_().id}));
   if(k==='move')return form('جوڵەی قاسە',[['direction','جۆر',r.direction,[['in','خستنە ناو'],['out','دەرهێنان']]],['amount','بڕ',r.amount,'number'],['staff_name','ناو',r.staff_name,names],['note','تێبینی',r.note,'text',1]],write);
   if(k==='product')return form('کاڵا',[['name','ناو',r.name],['purchase_price','نرخی کڕین',r.purchase_price,'number'],['sale_price','نرخی فرۆشتن',r.sale_price,'number'],['quantity','بڕی کۆگا',r.quantity,'number']],write);
