@@ -15,7 +15,7 @@ async function all(make){let out=[];for(let i=0;;i+=1000){const d=await q(make()
 async function loadShift(){
   shift=(await q(sb.from('cash_shifts').select('*').is('closed_at',null).limit(1)))[0]||null;
   entries=shift?await all(()=>sb.from('shift_entries').select('*').eq('shift_id',shift.id).order('created_at')):[];
-  $('openBox').hidden=!!shift;$('activeBox').hidden=!shift;
+  $('openForm').hidden=!!shift;$('activeBox').hidden=!shift;
   if(shift){
     $('shiftInfo').textContent=`${shift.staff_name} — ${shift.period} — ${when(shift.opened_at)}`;
     $('shiftTotal').textContent=money(sum(entries,'profit'));
