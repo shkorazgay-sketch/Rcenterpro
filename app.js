@@ -1,7 +1,7 @@
 const $=i=>document.getElementById(i),sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const NAMES=['شکۆ','کارزان','هەردووکمان'],ITEMS=['کێبڵ','کەللە','باڵانس','حەقدەست','شەحنی کامل','دەفتەر','قەڵەم','درع','درعی کامێرا','بەرگ','Apple ID'];
 const TABS={home:['سەرەکی','M3 11l9-8 9 8M5 10v10h14V10'],shift:['شەفت','M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18'],sales:['فرۆشتن','M4 5h2l2 10h10l2-7H7M9 20h.1M18 20h.1'],cash:['قاسە','M3 7h18v12H3zM3 11h18M16 15h2'],more:['زیاتر','M5 12h.1M12 12h.1M19 12h.1']};
-const SUB={products:'کاڵا و کۆگا',customers:'کڕیار و قەرز',reports:'ڕاپۆرتەکان'};
+const SUB={products:'کاڵا و کۆگا',customers:'کڕیار و قەرز',reports:'ڕاپۆرتەکان',theme:'ڕووکار و تەمە'};
 let S={},view='home',from,to;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const money=n=>Number(n||0).toLocaleString('en-US')+' د.ع';
@@ -46,6 +46,7 @@ const VIEWS={
  cash(){const b=box();return hero('پارەی ناو قاسە',b.total,'دوایین ژماردن + جوڵەکانی دوای ئەو')+add('move','پارە خستنە ناو / دەرهێنان')+'<br><br>'+
   card('جوڵەکان',S.moves.map(m=>row(m.note||(m.direction==='in'?'خستنە ناو':'دەرهێنان'),`${m.staff_name} · ${when(m.created_at)}`,money(m.amount),acts('move',m.id),m.direction==='in'?'pos':'neg')).join(''))+
   card('پارەی ژمێردراوی شەفتەکان',S.shifts.filter(s=>s.closed_at).map(s=>row(`${s.staff_name} · ${s.period}`,when(s.closed_at),money(s.closing_cash),acts('shift',s.id))).join(''))},
+ theme(){const m=localStorage.rcMode||'auto',t=localStorage.rcTheme||'aurora';return card('دۆخ',`<div class="modes">${[['auto','سیستەم'],['light','ڕۆژ'],['dark','شەو']].map(([k,n])=>`<button class="btn ${k===m?'':'soft'}" data-a="mode" data-k="${k}">${n}</button>`).join('')}</div>`)+card('تەمەکان',`<div class="themes">${Object.entries(THEMES).map(([k,v])=>`<button class="${k===t?'on':''}" data-a="theme" data-k="${k}" style="background:linear-gradient(135deg,${v[1]},${v[2]} 55%,${v[3]})">${v[0]}</button>`).join('')}</div>`)},
  more(){return Object.entries(SUB).map(([k,t])=>`<button class="btn soft" data-a="go" data-k="${k}">${t}</button>`).join('')},
  products(){return add('product','زیادکردنی کاڵا')+'<br><br>'+card('کاڵاکان',S.products.map(p=>row(p.name,`کڕین ${money(p.purchase_price)} · ماوە ${p.quantity}`,money(p.sale_price),acts('product',p.id),p.quantity<5?'neg':'')).join(''))},
  customers(){return add('customer','زیادکردنی قەرزدار')+'<br><br>'+card('کڕیارەکان',S.customers.map(c=>row(c.name,c.phone||'',money(debtOf(c.id)),(debtOf(c.id)>0?`<button class="icon pos" aria-label="دانەوەی قەرز" data-a="pay" data-id="${c.id}">﹩</button>`:'')+`<button class="icon" aria-label="زیادکردنی قەرز" data-a="owe" data-id="${c.id}">＋</button>`+acts('customer',c.id))).join(''))+
@@ -94,6 +95,7 @@ async function act({a,k,id}){
   if(a==='close')return form('داخستنی شەفت',[['closing_cash','پارەی ژمێردراو','','number'],['note','تێبینی','','text',1]],d=>q(sb.from('cash_shifts').update({...d,closed_at:new Date().toISOString()}).eq('id',open_().id)));
   if(a==='pay')return form('دانەوەی قەرز',[['amount','بڕ',debtOf(id),'number']],async d=>{if(!(+d.amount>0&&+d.amount<=debtOf(id))){toast('بڕەکە دروست نییە');throw 0}await q(sb.from('customer_debts').insert({customer_id:id,amount:-d.amount,note:'دانەوە'}))});
   if(a==='owe')return form('زیادکردنی قەرز',[['amount','بڕ','','number'],['note','تێبینی','','text',1]],async d=>{if(!(+d.amount>0)){toast('بڕەکە دروست نییە');throw 0}await q(sb.from('customer_debts').insert({customer_id:id,amount:+d.amount,note:d.note}))});
+  if(a==='mode'||a==='theme'){localStorage[a==='mode'?'rcMode':'rcTheme']=k;applyTheme();return draw()}
   if(a==='pdf')return pdf();
   if(a==='purge')return form(`سڕینەوەی داتا: ${from} — ${to}`,[['ok','سەرەتا PDF دابگرە. ئەمە ناگەڕێتەوە. بۆ دڵنیابوون بنووسە: سڕینەوە','']],async d=>{
     if(d.ok.trim()!=='سڕینەوە'){toast('وشەکە دروست نییە');throw 0}

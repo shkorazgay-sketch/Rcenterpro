@@ -2,9 +2,14 @@
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b3b36"><title>RCENTER</title>
+<meta name="theme-color" content="#0b3b36"><script>
+window.THEMES={aurora:['ئۆرۆرا','#0f8a7a','#2563eb','#7c3aed','#f2c14e'],midnight:['نیوەشەو','#4f46e5','#0ea5e9','#a855f7','#fbbf24'],sakura:['ساکورا','#e11d74','#fb7185','#f59e0b','#ffe4ec'],sahara:['سەحرا','#c2410c','#d97706','#b45309','#fde68a'],forest:['دارستان','#15803d','#65a30d','#0d9488','#fef08a'],ocean:['ئۆقیانووس','#0369a1','#06b6d4','#1d4ed8','#a5f3fc'],royal:['شاهانە','#7e22ce','#c026d3','#4338ca','#facc15'],sunset:['خۆرئاوا','#dc2626','#f97316','#db2777','#fde68a'],mono:['مۆنۆ','#334155','#64748b','#0f172a','#e2e8f0']};
+window.applyTheme=()=>{const r=document.documentElement,t=THEMES[localStorage.rcTheme]||THEMES.aurora,m=localStorage.rcMode||'auto',d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.dark=d?1:0;['--a1','--a2','--a3','--hi'].forEach((v,i)=>r.style.setProperty(v,t[i+1]));document.querySelector('meta[name=theme-color]').content=d?'#070b10':'#eef3f1'};
+applyTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+</script>
+<title>RCENTER</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <header><b>RCENTER</b><span id="title"></span><button id="logout" hidden>دەرچوون</button></header>
@@ -14,5 +19,5 @@
 <div id="print"></div>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js?v=9"></script><script src="app.js?v=9"></script>
+<script src="config.js?v=10"></script><script src="app.js?v=10"></script>
 </body></html>
